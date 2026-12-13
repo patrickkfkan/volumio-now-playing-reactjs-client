@@ -1,7 +1,7 @@
 /// <reference types="../../declaration.d.ts" />
 
 import React from 'react';
-import TrackInfoText from '../../common/TrackInfoText';
+import TrackInfoText, { TrackInfoElement } from '../../common/TrackInfoText';
 import PlayerButtonGroup from '../../common/PlayerButtonGroup';
 import Seekbar from '../../common/Seekbar';
 import classNames from 'classnames';
@@ -16,6 +16,8 @@ export interface BasicViewProps {
     artist: boolean;
     album: boolean;
     mediaInfo: boolean;
+    formatIcon?: boolean;
+    formatResolution?: boolean;
   };
   widgetsVisibility?: {
     playbackButtons: boolean;
@@ -25,7 +27,10 @@ export interface BasicViewProps {
     showThumb: boolean;
   };
   albumartVisibility?: boolean;
-  trackInfoOrder?: Array<'title' | 'artist' | 'album' | 'mediaInfo'>;
+  trackInfoOrder?: Array<TrackInfoElement>;
+  formatIconStyle?: 'original' | 'mono';
+  formatResolutionBesideIcon?: boolean;
+  formatCodecIcon?: boolean;
   marqueeTitle: boolean;
 }
 
@@ -61,7 +66,8 @@ function BasicView(props: BasicViewProps) {
     (playerState.album === undefined || playerState.album === '');
 
   const alwaysHideTrackInfoText = !trackInfoVisibility.title &&
-    !trackInfoVisibility.artist && !trackInfoVisibility.album && !trackInfoVisibility.mediaInfo;
+    !trackInfoVisibility.artist && !trackInfoVisibility.album && !trackInfoVisibility.mediaInfo &&
+    !trackInfoVisibility.formatIcon && !trackInfoVisibility.formatResolution;
 
   const alwaysHideMainContents = alwaysHideTrackInfoText && !widgetsVisibility.playbackButtons && !widgetsVisibility.seekbar;
 
@@ -94,6 +100,9 @@ function BasicView(props: BasicViewProps) {
               playerState={playerState}
               trackInfoVisibility={props.trackInfoVisibility}
               trackInfoOrder={props.trackInfoOrder}
+              formatIconStyle={props.formatIconStyle}
+              formatResolutionBesideIcon={props.formatResolutionBesideIcon}
+              formatCodecIcon={props.formatCodecIcon}
               marqueeTitle={props.marqueeTitle} />
             : null}
           {widgetsVisibility.playbackButtons ?

@@ -105,6 +105,29 @@
     font-size: var(--media-info-font-size);
     color: var(--media-info-font-color);
   }
+
+  &__formatIconOnlyWrapper {
+    display: flex;
+    justify-content: var(--text-alignment-h);
+    margin: var(--format-icon-margin);
+  }
+
+  &__formatIconOnly,
+  &__formatCodecIcon {
+    height: var(--format-icon-size);
+  }
+
+  &__formatResolutionOnly {
+    display: flex;
+    align-items: center;
+    justify-content: var(--text-alignment-h);
+    gap: 0.4em;
+    font-family: var(--format-resolution-font-style);
+    font-weight: var(--format-resolution-font-weight, normal);
+    font-size: var(--format-resolution-font-size);
+    color: var(--format-resolution-font-color);
+    margin: var(--format-resolution-margin);
+  }
 }
 
 @import "../../common/PlayerButtonGroup";

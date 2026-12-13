@@ -1,0 +1,10 @@
+.DockedFormatIcon {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--base-font-size, 1em) * 1.5);
+  margin: var(--docked-margin, inherit);
+
+  &__icon {
+    height: var(--docked-icon-size, 1em);
+  }
+}

@@ -1,0 +1,14 @@
+.DockedFormatResolution {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--base-font-size, 1em) * 1.5);
+  margin: var(--docked-margin, inherit);
+
+  &__text {
+    font-family: var(--docked-font-style, sans-serif);
+    font-size: var(--docked-font-size, 1em);
+    color: var(--docked-font-color, #cccccc);
+    font-weight: normal;
+    white-space: nowrap;
+  }
+}

@@ -22,6 +22,8 @@ import { TrackInfoTextProps } from '../../common/TrackInfoText';
 import { CommonSettingsCategory, DockComponentPlacement } from 'now-playing-common';
 import { StartupOptions } from 'now-playing-common/dist/config/StartupOptions';
 import DockedMediaFormat from './DockedMediaFormat';
+import DockedFormatIcon from './DockedFormatIcon';
+import DockedFormatResolution from './DockedFormatResolution';
 import DockedMenu from './DockedMenu';
 import { LoadedFont, useFonts } from '../../contexts/FontProvider';
 
@@ -74,6 +76,7 @@ type FontFamily =
   'NowPlayingScreen_Artist' |
   'NowPlayingScreen_Album' |
   'NowPlayingScreen_MediaInfo' |
+  'NowPlayingScreen_FormatResolution' |
   'NowPlayingScreen_SeekTime' |
   'NowPlayingScreen_Metadata';
 
@@ -127,6 +130,7 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
       loadFont('NowPlayingScreen_Artist', screenSettings.artistFontStyle),
       loadFont('NowPlayingScreen_Album', screenSettings.albumFontStyle),
       loadFont('NowPlayingScreen_MediaInfo', screenSettings.mediaInfoFontStyle),
+      loadFont('NowPlayingScreen_FormatResolution', screenSettings.formatResolutionFontStyle),
       loadFont('NowPlayingScreen_SeekTime', screenSettings.seekTimeFontStyle),
       loadFont('NowPlayingScreen_Metadata', screenSettings.metadataFontStyle)
     ];
@@ -138,6 +142,7 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
           'NowPlayingScreen_Artist',
           'NowPlayingScreen_Album',
           'NowPlayingScreen_MediaInfo',
+          'NowPlayingScreen_FormatResolution',
           'NowPlayingScreen_SeekTime',
           'NowPlayingScreen_Metadata'
         ];
@@ -190,6 +195,9 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
       if (loadedFonts.find((f) => f.family === 'NowPlayingScreen_MediaInfo')) {
         _css['--media-info-font-style'] = 'NowPlayingScreen_MediaInfo';
       }
+      if (loadedFonts.find((f) => f.family === 'NowPlayingScreen_FormatResolution')) {
+        _css['--format-resolution-font-style'] = 'NowPlayingScreen_FormatResolution';
+      }
       if (loadedFonts.find((f) => f.family === 'NowPlayingScreen_SeekTime')) {
         _css['--seek-time-font-style'] = 'NowPlayingScreen_SeekTime';
       }
@@ -203,6 +211,8 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
       _css['--artist-font-size'] = screenSettings.artistFontSize;
       _css['--album-font-size'] = screenSettings.albumFontSize;
       _css['--media-info-font-size'] = screenSettings.mediaInfoFontSize;
+      // Empty: follow the media info size, as the default does
+      _css['--format-resolution-font-size'] = screenSettings.formatResolutionFontSize || 'var(--media-info-font-size)';
       _css['--seek-time-font-size'] = screenSettings.seekTimeFontSize;
       _css['--metadata-font-size'] = screenSettings.metadataFontSize;
       _css['--synced-lyrics-current-line-font-size'] = screenSettings.syncedLyricsCurrentLineFontSize;
@@ -213,6 +223,7 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
       _css['--artist-font-color'] = screenSettings.artistFontColor;
       _css['--album-font-color'] = screenSettings.albumFontColor;
       _css['--media-info-font-color'] = screenSettings.mediaInfoFontColor;
+      _css['--format-resolution-font-color'] = screenSettings.formatResolutionFontColor;
       _css['--seek-time-font-color'] = screenSettings.seekTimeFontColor;
       _css['--metadata-font-color'] = screenSettings.metadataFontColor;
       _css['--synced-lyrics-color'] = screenSettings.syncedLyricsColor;
@@ -236,6 +247,7 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
       _css['--artist-margin'] = screenSettings.artistMargin;
       _css['--album-margin'] = screenSettings.albumMargin;
       _css['--media-info-margin'] = screenSettings.mediaInfoMargin;
+      _css['--format-resolution-margin'] = screenSettings.formatResolutionMargin;
     }
 
     if (screenSettings.maxLines === 'custom') {
@@ -262,6 +274,16 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
     if (screenSettings.widgetMargins === 'custom') {
       _css['--playback-buttons-margin'] = screenSettings.playbackButtonsMargin;
       _css['--seekbar-margin'] = screenSettings.seekbarMargin;
+    }
+
+    _css['--format-resolution-font-weight'] = screenSettings.formatResolutionBold ? 'bold' : 'normal';
+    _css['--format-resolution-offset'] = screenSettings.formatResolutionOffset || '0px';
+
+    // Format icon shown on its own. Empty size or margin: follow media info.
+    _css['--format-icon-size'] = screenSettings.formatIconSize || 'var(--media-info-font-size)';
+    _css['--format-icon-margin'] = screenSettings.formatIconMargin || 'var(--media-info-margin)';
+    if (screenSettings.formatIconMonoColor) {
+      _css['--format-icon-mono-color'] = screenSettings.formatIconMonoColor;
     }
 
     if (screenSettings.albumartSize === 'custom') {
@@ -323,6 +345,22 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
       });
     }
 
+    const dockedFormatIcon = screenSettings.dockedFormatIcon || {};
+    if (dockedFormatIcon.enabled && dockedFormatIcon.placement === position) {
+      children.push({
+        order: Number(dockedFormatIcon.displayOrder) || 0,
+        component: <DockedFormatIcon key="dockedFormatIcon" />
+      });
+    }
+
+    const dockedFormatResolution = screenSettings.dockedFormatResolution || {};
+    if (dockedFormatResolution.enabled && dockedFormatResolution.placement === position) {
+      children.push({
+        order: Number(dockedFormatResolution.displayOrder) || 0,
+        component: <DockedFormatResolution key="dockedFormatResolution" />
+      });
+    }
+
     const orderedChildren = children.sort((c1, c2) => (c1.order - c2.order)).map((c) => c.component);
 
     if (position === 'top') {
@@ -348,7 +386,9 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
     title: screenSettings.titleVisibility,
     artist: screenSettings.artistVisibility,
     album: screenSettings.albumVisibility,
-    mediaInfo: screenSettings.mediaInfoVisibility
+    mediaInfo: screenSettings.mediaInfoVisibility,
+    formatIcon: screenSettings.formatIconVisibility,
+    formatResolution: screenSettings.formatResolutionVisibility
   } : undefined;
 
   const widgetsVisibility = screenSettings.widgetVisibility === 'custom' ? {
@@ -362,14 +402,16 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
 
   const trackInfoOrder = useMemo(() => {
     const defaultTrackInfoOrder = [
-      'title', 'artist', 'album', 'mediaInfo'
+      'title', 'artist', 'album', 'mediaInfo', 'formatIcon', 'formatResolution'
     ];
     if (screenSettings.trackInfoOrder === 'custom') {
       const customTrackOrder = [
         { key: 'title', order: Number(screenSettings.trackInfoTitleOrder) || -1 },
         { key: 'artist', order: Number(screenSettings.trackInfoArtistOrder) || -1 },
         { key: 'album', order: Number(screenSettings.trackInfoAlbumOrder) || -1 },
-        { key: 'mediaInfo', order: Number(screenSettings.trackInfoMediaInfoOrder) || -1 }
+        { key: 'mediaInfo', order: Number(screenSettings.trackInfoMediaInfoOrder) || -1 },
+        { key: 'formatIcon', order: Number(screenSettings.trackInfoFormatIconOrder) || -1 },
+        { key: 'formatResolution', order: Number(screenSettings.trackInfoFormatResolutionOrder) || -1 }
       ];
       customTrackOrder.sort((a, b) => {
         const aOrder = (a.order !== -1) ? a.order : defaultTrackInfoOrder.indexOf(a.key);
@@ -521,6 +563,9 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
             seekbarProps={seekbarProps}
             albumartVisibility={screenSettings.albumartVisibility}
             trackInfoOrder={trackInfoOrder}
+            formatIconStyle={screenSettings.formatIconStyle}
+            formatResolutionBesideIcon={screenSettings.formatResolutionBesideIcon}
+            formatCodecIcon={screenSettings.formatCodecIcon}
             marqueeTitle={marqueeTitle} />
           : view === 'info' ?
             <InfoView

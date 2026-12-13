@@ -47,8 +47,37 @@
   }
 
   &__formatText,
-  &__formatResolution {
+  &__formatResolution,
+  &__formatResolutionOnly {
     font-weight: normal;
     font-family: sans-serif;
+  }
+
+  &__formatIconOnlyWrapper {
+    display: flex;
+  }
+
+  &__formatIconOnly {
+    height: 1em;
+  }
+
+  &__formatIconOnlyWrapper {
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__formatResolutionOnly {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  &__formatCodecIcon {
+    height: 1em;
+  }
+
+  &__formatResolutionText {
+    position: relative;
+    top: var(--format-resolution-offset, 0px);
   }
 }

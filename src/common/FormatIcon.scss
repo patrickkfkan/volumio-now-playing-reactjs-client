@@ -1,0 +1,18 @@
+.FormatIcon--mono {
+  display: inline-block;
+  flex: 0 0 auto;
+  background-color: var(--format-icon-mono-color, #ccc);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  img {
+    display: block;
+    height: 100%;
+    width: auto;
+    opacity: 0;
+  }
+}

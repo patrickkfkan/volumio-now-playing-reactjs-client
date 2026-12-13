@@ -9,12 +9,15 @@
   --default-artist-font-style: inherit;
   --default-album-font-style: inherit;
   --default-media-info-font-style: sans-serif;
+  --default-format-resolution-font-style: var(--default-media-info-font-style);
   --default-seek-time-font-style: inherit;
   --default-metadata-font-style: inherit;
   --default-title-font-size: 1.5em;
   --default-artist-font-size: 1em;
   --default-album-font-size: 0.8em;
   --default-media-info-font-size: 0.7em;
+  --default-format-resolution-font-size: var(--default-media-info-font-size);
+  --default-format-icon-size: var(--default-media-info-font-size);
   --default-seek-time-font-size: var(--seekbar-text-font-size); // From theme
   --default-metadata-font-size: 1em;
   --default-synced-lyrics-current-line-font-size: var(1em);
@@ -22,6 +25,8 @@
   --default-artist-font-color: #ccc;
   --default-album-font-color: #ccc;
   --default-media-info-font-color: #ccc;
+  --default-format-resolution-font-color: var(--default-media-info-font-color);
+  --default-format-icon-mono-color: var(--default-media-info-font-color);
   --default-seek-time-font-color: var(--seekbar-text-color); // From theme
   --default-metadata-font-color: #ccc;
   --default-synced-lyrics-color: #777;
@@ -33,6 +38,8 @@
   --default-artist-margin: unset;
   --default-album-margin: unset;
   --default-media-info-margin: 0.8em 0px 0px 0px;
+  --default-format-resolution-margin: var(--default-media-info-margin);
+  --default-format-icon-margin: var(--default-media-info-margin);
   --default-max-title-lines: 1;
   --default-max-artist-lines: 1;
   --default-max-album-lines: 1;
@@ -63,6 +70,7 @@
   --artist-font-style: var(--default-artist-font-style);
   --album-font-style: var(--default-album-font-style);
   --media-info-font-style: var(--default-media-info-font-style);
+  --format-resolution-font-style: var(--default-format-resolution-font-style);
   --seek-time-font-style: var(--default-seek-time-font-style);
   --metadata-font-style: var(--default-metadata-font-style);
   --base-font-size: var(--default-base-font-size);
@@ -70,6 +78,8 @@
   --artist-font-size: var(--default-artist-font-size);
   --album-font-size: var(--default-album-font-size);
   --media-info-font-size: var(--default-media-info-font-size);
+  --format-resolution-font-size: var(--default-format-resolution-font-size);
+  --format-icon-size: var(--default-format-icon-size);
   --seek-time-font-size: var(--default-seek-time-font-size);
   --metadata-font-size: var(--default-metadata-font-size);
   --synced-lyrics-current-line-font-size: var(--default-synced-lyrics-current-line-font-size);
@@ -77,6 +87,8 @@
   --artist-font-color: var(--default-artist-font-color);
   --album-font-color: var(--default-album-font-color);
   --media-info-font-color: var(--default-media-info-font-color);
+  --format-resolution-font-color: var(--default-format-resolution-font-color);
+  --format-icon-mono-color: var(--default-format-icon-mono-color);
   --seek-time-font-color: var(--default-seek-time-font-color);
   --metadata-font-color: var(--default-metadata-font-color);
   --synced-lyrics-color: var(--default-synced-lyrics-color);
@@ -88,6 +100,8 @@
   --artist-margin: var(--default-artist-margin);
   --album-margin: var(--default-album-margin);
   --media-info-margin: var(--default-media-info-margin);
+  --format-resolution-margin: var(--default-format-resolution-margin);
+  --format-icon-margin: var(--default-format-icon-margin);
   --max-title-lines: var(--default-max-title-lines);
   --max-artist-lines: var(--default-max-artist-lines);
   --max-album-lines: var(--default-max-album-lines);
